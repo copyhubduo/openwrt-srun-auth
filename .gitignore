@@ -1,0 +1,14 @@
+# 真实认证配置（含密码），不进仓库
+buaa-auth.conf
+scripts/buaa-auth.conf
+
+# 固件、备份等大文件
+*.bin
+*.ipk
+backup/
+extractions/
+rootfs/
+buaa/
+
+.DS_Store
+.claude/

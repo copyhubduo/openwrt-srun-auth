@@ -1,0 +1,27 @@
+#!/bin/sh
+
+# 等待 ra0/rax0 就绪并加入 br-lan（兜底，防止 mtwifi 桥接失败）
+for iface in ra0 rax0; do
+    i=0
+    while [ $i -lt 30 ]; do
+        [ -e /sys/class/net/$iface ] && break
+        sleep 1
+        i=$((i+1))
+    done
+    ifconfig $iface up 2>/dev/null
+    brctl addif br-lan $iface 2>/dev/null
+done
+
+# 等待 apcli0 接口就绪（最多 120s）
+i=0
+while [ $i -lt 120 ]; do
+    [ -e /sys/class/net/apcli0 ] && break
+    sleep 2
+    i=$((i+2))
+done
+
+bash /usr/sbin/buaa-connect.sh
+
+# watchdog 由 cron 管理，不再在此后台启动
+# 部署时需添加 crontab：* * * * * /usr/sbin/buaa-watchdog.sh
+exit 0
