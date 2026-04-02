@@ -1,4 +1,4 @@
-# ImmortalWrt × 锐捷天蝎 X60 Pro × BUAA-WiFi 自动认证
+# ImmortalWrt × 锐捷天蝎 X60 Pro （MT7986A） × BUAA-WiFi 自动认证
 
 > 适用于 OpenWrt/ImmortalWrt 路由器，无线中继 BUAA-WiFi 并完成 Portal 自动认证。  
 > 包含锐捷天蝎 X60 Pro 完整刷机记录。
